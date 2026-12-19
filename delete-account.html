@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete your Budget Master account</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  form { display: grid; gap: 12px; margin-top: 12px; }
+  label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+  input, textarea { font: inherit; font-weight: 500; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  button { font: inherit; font-weight: 700; padding: 12px 18px; border-radius: 12px; border: 1px solid #DC2626; background: #DC2626; color: #fff; cursor: pointer; justify-self: start; }
+  button.quiet { background: transparent; color: var(--link); border-color: var(--line); }
+  button:disabled { opacity: .6; cursor: progress; }
+  .msg { margin: 4px 0 0; font-weight: 600; }
+  .ok { color: #15803D; } .err { color: #DC2626; }
+  .card + .card { margin-top: 16px; }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <img src="icon.png" alt="">
+  <a class="name" href="./">Budget Master</a>
+  <nav aria-label="Site"><a href="./">Home</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a></nav>
+</div></header>
+
+<main class="wrap">
+<h1>Delete your account</h1>
+<p class="muted">Budget Master, by Kavindu Chinthana</p>
+
+<h2>What is deleted</h2>
+<ul>
+<li><b>Deleted from our server:</b> your sign-in account: email address, name, password (stored hashed) and the sign-in record from Google, GitHub or LinkedIn if you used one. It is deleted straight away when you use the app or the form below, or within 30 days of a request.</li>
+<li><b>Nothing else to delete on our side:</b> your expenses, budgets, salary, tax figures and profile are only on your phone and were never uploaded. Anonymous usage statistics aren't linked to your account and are deleted automatically after 13 months.</li>
+<li><b>On your phone:</b> in the app, choose "Also delete all data on this phone", use Profile → Delete all data, or uninstall the app.</li>
+<li><b>Subscriptions:</b> deleting your account doesn't cancel a subscription. Cancel it in Google Play → Payments &amp; subscriptions (or iPhone Settings → your name → Subscriptions). Google and Apple keep purchase records as the law requires.</li>
+</ul>
+
+<h2>In the app</h2>
+<p>Open Budget Master → <b>Profile</b> → <b>Delete account</b>, confirm with your password (or your Google, GitHub or LinkedIn sign-in), and tap <b>Delete my account</b>.</p>
+
+<h2>Here, without the app</h2>
+<div class="card">
+<h3 style="margin-top:0">Signed up with email and password</h3>
+<p class="muted">Your account is deleted straight away.</p>
+<form id="now">
+  <label>Email <input type="email" name="email" autocomplete="username" required></label>
+  <label>Password <input type="password" name="password" autocomplete="current-password" required minlength="8"></label>
+  <button type="submit">Delete my account</button>
+  <p class="msg" role="status" aria-live="polite"></p>
+</form>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">Used Google, GitHub or LinkedIn, or forgot your password</h3>
+<p class="muted">Send a request. We delete the account within 30 days, after checking with you by email that the request came from you.</p>
+<form id="request">
+  <label>Email of the account <input type="email" name="email" autocomplete="email" required maxlength="320"></label>
+  <label>Anything we should know (optional) <textarea name="note" rows="3" maxlength="1000"></textarea></label>
+  <button type="submit" class="quiet">Send deletion request</button>
+  <p class="msg" role="status" aria-live="polite"></p>
+</form>
+</div>
+
+<h2>Questions</h2>
+<p><a href="privacy.html">Privacy policy</a> · <a href="https://github.com/kgchinthana/budget-master-site/issues">open a request here</a></p>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Kavindu Chinthana · Budget Master</span><a href="./">Home</a><a href="privacy.html">Privacy</a></div></footer>
+
+<script>
+// Public project address and publishable key (the same ones the app uses). The account can only be
+// deleted with its own password; requests are write-only (see supabase/account-deletion.sql in the app).
+const URL_ = 'https://relkqmpjcdzumolwtxbb.supabase.co';
+const KEY = 'sb_publishable_56wmOz3oxorECz5iTfC0QQ_iB3ST6JW';
+const show = (form, text, ok) => { const p = form.querySelector('.msg'); p.textContent = text; p.className = 'msg ' + (ok ? 'ok' : 'err'); };
+const busy = (form, on) => form.querySelectorAll('button,input,textarea').forEach((el) => { el.disabled = on; });
+
+document.getElementById('now').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, email = f.email.value.trim().toLowerCase(), password = f.password.value;
+  if (!confirm('Delete the account ' + email + '? This cannot be undone.')) return;
+  busy(f, true); show(f, 'Deleting…', true);
+  try {
+    const t = await fetch(URL_ + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
+    const tok = await t.json().catch(() => ({}));
+    if (!t.ok) { show(f, /invalid/i.test(JSON.stringify(tok)) ? 'Wrong email or password.' : 'Could not sign in: ' + (tok.msg || tok.error_description || t.status), false); return; }
+    const d = await fetch(URL_ + '/rest/v1/rpc/delete_my_account', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + tok.access_token, 'Content-Type': 'application/json' }, body: '{}' });
+    if (!d.ok) { show(f, 'Could not delete the account (error ' + d.status + '). Please send a request below.', false); return; }
+    f.reset(); show(f, 'Your account has been deleted.', true);
+  } catch { show(f, "Can't reach the server. Check your connection and try again.", false); }
+  finally { busy(f, false); }
+});
+
+document.getElementById('request').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, email = f.email.value.trim().toLowerCase(), note = f.note.value.trim() || null;
+  busy(f, true);
+  try {
+    const r = await fetch(URL_ + '/rest/v1/deletion_requests', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ email, note }) });
+    if (!r.ok) { show(f, 'Could not send the request (error ' + r.status + '). Please try again later.', false); return; }
+    f.reset(); show(f, "Request sent. We'll email you to confirm, then delete the account within 30 days.", true);
+  } catch { show(f, "Can't reach the server. Check your connection and try again.", false); }
+  finally { busy(f, false); }
+});
+</script>
+</body>
+</html>
