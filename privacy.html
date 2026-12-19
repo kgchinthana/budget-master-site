@@ -17,10 +17,10 @@
 
 <main class="wrap">
   <h1>Privacy Policy</h1>
-  <p class="muted">Last updated: 15 December 2026 · App: Budget Master (Android: com.kavinduc.budgetmaster)</p>
+  <p class="muted">Last updated: 19 December 2026 · App: Budget Master (Android: com.kavinduc.budgetmaster)</p>
 
   <div class="card">
-    <p><b>In short:</b> your money data and private details stay on your phone, encrypted. Online we keep only your sign-in account and anonymous usage statistics, only if you allow them. We don't show ads and we don't sell data.</p>
+    <p><b>In short:</b> your money data and private details stay on your phone, encrypted. Online we keep only your sign-in account, anonymous usage statistics (only if you allow them) and, if you subscribe, a record of your purchase. Bank SMS and tax figures never leave your phone. We don't show ads and we don't sell data.</p>
   </div>
 
   <h2>Who is responsible</h2>
@@ -29,6 +29,8 @@
   <h2>What stays only on your phone</h2>
   <ul>
     <li>Expenses, income, transfers, budgets, bills, salary, goals, loans, deposits, investments and split bills.</li>
+<li>Bank SMS the app reads or you paste in, and the transactions made from them.</li>
+<li>Tax Centre figures: your income, tax paid and reliefs for each year, and the tax estimate made from them.</li>
     <li>Your profile details: name, photo, phone, birthday, job, NIC, tax number, bank and anything you add.</li>
     <li>Your passcode and PDF password, kept in the phone's secure storage (Android Keystore / iPhone Keychain).</li>
   </ul>
@@ -39,20 +41,22 @@
     <tr><th>Feature</th><th>What is sent</th><th>To whom</th></tr>
     <tr><td>Your account (sign-in)</td><td>Email address and password (stored hashed), and your name if you give it. A 6-digit code is emailed to you when you sign up and sign in.</td><td>Supabase (our sign-in provider) and our email-sending service</td></tr>
     <tr><td>Continue with Google, GitHub or LinkedIn (optional)</td><td>Your name, email and profile photo from that service</td><td>That service and Supabase</td></tr>
-    <tr><td>Anonymous usage statistics (only if you allow it)</td><td>Features used (for example "receipt scanned"), screens opened, app opens, phone type, app version, app language and a random ID made by the app install. Never amounts, names, notes, accounts or anything you type, and not linked to your account.</td><td>Our Supabase project, to understand how the app is used and improve it. The app asks you when you first open it, and sends nothing until you choose. Change your answer any time in Profile → Security → Share anonymous usage stats.</td></tr>
-    <tr><td>Receipt scanning (optional)</td><td>The receipt photo, once, to read its text</td><td>OCR.space. Turn off auto-read in Profile.</td></tr>
+    <tr><td>Anonymous usage statistics (only if you allow it)</td><td>Features used (for example "receipt scanned"), screens opened, app opens, your plan, when the plans screen is shown and whether a purchase started, finished or was cancelled, phone type, app version, app language and a random ID made by the app install. Never amounts, names, notes, accounts or anything you type, and not linked to your account.</td><td>Our Supabase project, to understand how the app is used and improve it. The app asks you when you first open it, and sends nothing until you choose. Change your answer any time in Profile → Security → Share anonymous usage stats.</td></tr>
+    <tr><td>Subscriptions (Standard, Premium)</td><td>Payment is handled by Google Play (or the App Store on iPhone); we never see your card or bank details. To know which plan you have, the app shares a random customer ID made by the app, your purchase and renewal history, the phone type and app version. Not your name, email or budget data.</td><td>Google Play / Apple, and RevenueCat (our subscription service)</td></tr>
+<tr><td>Receipt scanning (optional)</td><td>The receipt photo, once, to read its text</td><td>OCR.space. Turn off auto-read in Profile.</td></tr>
     <tr><td>Payslip scanning (optional)</td><td>The payslip photo, once, to read its text. The photo is not kept.</td><td>OCR.space. You can type the numbers in instead.</td></tr>
     <tr><td>Exchange rates and prices</td><td>A request for today's rates. No personal data.</td><td>Sampath Bank's public rates page; CoinGecko for crypto prices</td></tr>
-    <tr><td>Backups, PDF reports and email</td><td>Only what you choose to share, when you share it</td><td>The app or person you choose</td></tr>
+    <tr><td>Backups, PDF reports, tax pack, self-declaration letter and email</td><td>Only what you choose to share, when you share it</td><td>The app or person you choose</td></tr>
   </table></div>
 
   <h2>Where it is stored</h2>
-  <p>Account data and usage statistics are stored by Supabase on cloud servers outside Sri Lanka. OCR.space processes photos on its own servers. These providers protect data with encryption in transit (HTTPS) and access controls. By using these optional features you agree to this transfer.</p>
+  <p>Account data and usage statistics are stored by Supabase on cloud servers outside Sri Lanka. Purchase records are kept by RevenueCat and by Google or Apple on their servers. OCR.space processes photos on its own servers. These providers protect data with encryption in transit (HTTPS) and access controls. By using these optional features you agree to this transfer.</p>
 
   <h2>How long we keep it</h2>
   <ul>
     <li>Your sign-in account: until you ask us to delete it.</li>
     <li>Anonymous usage statistics: up to 13 months, then deleted.</li>
+<li>Purchase records: as long as needed for your subscription, refunds and the tax and accounting records the law requires.</li>
     <li>Data on your phone: until you delete it or uninstall the app.</li>
   </ul>
 
@@ -65,10 +69,15 @@
   <h2>Permissions</h2>
   <ul>
     <li><b>Camera and photos:</b> receipt, payslip and profile photos.</li>
-    <li><b>Notifications:</b> budget warnings and reminders.</li>
+    <li><b>Notifications:</b> budget warnings, bill and tax-deadline reminders, and a note when a bank SMS is added.</li>
+<li><b>SMS (Android, optional):</b> only if you turn on Profile → Bank SMS → Auto-detect bank SMS. The app then looks at text messages as they arrive. It keeps only those that look like bank messages (from a bank's sender name or short code, with an amount) and ignores everything else. It never reads your existing SMS inbox and never sends messages. Kept messages are turned into transactions on your phone and are never uploaded. Turn it off on the same screen at any time.</li>
+<li><b>Billing:</b> to buy a subscription through Google Play.</li>
     <li><b>Fingerprint / Face ID:</b> optional app lock. Your fingerprint never leaves the phone and the app never sees it.</li>
   </ul>
-  <p>Budget Master does not read your SMS inbox. Bank messages are only added when you paste them or your own phone automation passes them in.</p>
+  <p>On iPhone, Budget Master cannot read SMS. Bank messages are added only when you paste them or when a Shortcuts automation you set up passes them in.</p>
+
+<h2>Tax Centre</h2>
+<p>Tax Centre works out an income tax estimate from data already on your phone. The figures, your NIC and tax number stay on the phone. They appear in a PDF only when you make a tax pack or self-declaration letter, and leave the phone only if you share that file.</p>
 
   <h2>Children</h2>
   <p>Budget Master is meant for adults (18+) and is not directed at children.</p>
