@@ -9,17 +9,17 @@
 <meta property="og:description" content="Snap bills, bank SMS, budgets, goals, loans and tax. English, සිංහල, தமிழ். Your money data stays on your phone.">
 <meta property="og:image" content="https://kavinduchinthana.live/budget-master-site/img/share.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#1E3A8A">
+<meta name="theme-color" content="#0D2E5B">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
 <style>
   :root {
-    --navy: #0F2462; --blue: #2747C9; --blue-2: #1E3A8A; --gold: #F5B82E; --green: #16A34A;
-    --bg: #F4F6FB; --card: #FFFFFF; --ink: #121A33; --muted: #5C6785; --line: #E1E6F1; --soft: #EEF2FA; --link: #1E4FD8;
+    --navy: #0D2E5B; --blue: #16407A; --blue-2: #0D2E5B; --gold: #FFBF29; --green: #0A7D61; --green-2: #12A47F; --deep: #081E3D;
+    --bg: #F2F6F5; --card: #FFFFFF; --ink: #0F1E33; --muted: #566577; --line: #DFE7E6; --soft: #EBF3F1; --link: #0A7D61;
   }
   @media (prefers-color-scheme: dark) {
-    :root { color-scheme: dark; --bg: #0A1024; --card: #121A33; --ink: #EDF0F8; --muted: #9AA4C0; --line: #232D4D; --soft: #18213F; --link: #8DB0FF; --green: #4ADE80; }
+    :root { color-scheme: dark; --bg: #07152B; --card: #0E2240; --ink: #EDF3F8; --muted: #9AB0C3; --line: #1C3556; --soft: #13294B; --link: #2FC59B; --green: #2FC59B; }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -34,28 +34,28 @@
   .center { text-align: center; max-width: 740px; margin: 0 auto; }
   section { padding-block: clamp(56px, 9vw, 96px); }
 
-  header.top { position: sticky; top: 0; z-index: 20; background: rgba(15, 36, 98, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  header.top { position: sticky; top: 0; z-index: 20; background: rgba(13, 46, 91, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
   header.top .wrap { display: flex; align-items: center; gap: 12px; height: 64px; }
   header.top img { width: 36px; height: 36px; border-radius: 9px; }
   header.top .name { color: #fff; font-weight: 800; font-size: 19px; text-decoration: none; }
   header.top nav { margin-left: auto; display: flex; gap: 22px; align-items: center; }
-  header.top nav a { color: #C7D2FE; text-decoration: none; font-weight: 700; font-size: 15px; }
+  header.top nav a { color: #CFE0EE; text-decoration: none; font-weight: 700; font-size: 15px; }
   header.top nav a:hover { color: #fff; }
-  header.top nav .pill { background: var(--gold); color: #0F1E4A; padding: 8px 16px; border-radius: 999px; }
-  header.top nav .pill:hover { color: #0F1E4A; }
+  header.top nav .pill { background: var(--gold); color: #2B1E00; padding: 8px 16px; border-radius: 999px; }
+  header.top nav .pill:hover { color: #2B1E00; }
   @media (max-width: 760px) { header.top nav a:not(.pill) { display: none; } }
 
-  .hero { color: #fff; background: radial-gradient(circle at 75% 20%, #3558E0 0%, transparent 45%), linear-gradient(160deg, #2747C9 0%, #1E3A8A 45%, #0F1E4A 100%); overflow: hidden; padding-block: clamp(48px, 7vw, 80px) 0; }
+  .hero { color: #fff; background: radial-gradient(circle at 78% 18%, rgba(255,191,41,.16) 0%, transparent 40%), radial-gradient(circle at 0% 100%, rgba(10,125,97,.45) 0%, transparent 50%), linear-gradient(155deg, #1D5A86 0%, #0D2E5B 45%, #081E3D 100%); overflow: hidden; padding-block: clamp(48px, 7vw, 80px) 0; }
   .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
   @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; text-align: center; } }
   .hero h1 { font-size: clamp(44px, 6.6vw, 74px); font-weight: 800; }
   .hero h1 span { color: var(--gold); }
-  .hero .lead { color: #C7D2FE; margin: 18px 0 26px; max-width: 34ch; }
+  .hero .lead { color: #CFE0EE; margin: 18px 0 26px; max-width: 34ch; }
   @media (max-width: 900px) { .hero .lead { margin-inline: auto; } }
   .cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
   @media (max-width: 900px) { .cta { justify-content: center; } }
   .btn { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; text-decoration: none; padding: 15px 26px; border-radius: 999px; }
-  .btn.gold { background: var(--gold); color: #0F1E4A; box-shadow: 0 10px 30px rgba(245, 184, 46, .35); }
+  .btn.gold { background: var(--gold); color: #2B1E00; box-shadow: 0 10px 30px rgba(255, 191, 41, .35); }
   .btn.ghost { color: #fff; border: 2px solid rgba(255, 255, 255, .3); }
   .btn.ghost:hover { background: rgba(255, 255, 255, .1); }
   .langs { display: flex; gap: 8px; margin-top: 26px; flex-wrap: wrap; }
@@ -109,8 +109,8 @@
   @media (max-width: 520px) { .gallery .phone { width: 150px; } .gallery { gap: 14px; } }
   .gallery figcaption { margin-top: 14px; font-weight: 800; }
 
-  .dark { background: linear-gradient(160deg, #1E3A8A 0%, #0F1E4A 100%); color: #fff; }
-  .dark .lead, .dark .card p { color: #C7D2FE; }
+  .dark { background: radial-gradient(circle at 100% 0%, rgba(10,125,97,.35) 0%, transparent 45%), linear-gradient(160deg, #16407A 0%, #081E3D 100%); color: #fff; }
+  .dark .lead, .dark .card p { color: #CFE0EE; }
   .dark .eyebrow { color: var(--gold); }
   .dark .card { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .14); }
   .dark a { color: var(--gold); }
@@ -131,12 +131,17 @@
   summary { font-weight: 800; cursor: pointer; font-size: 17px; }
   details p { color: var(--muted); margin: 10px 0 0; }
 
-  .final { text-align: center; color: #fff; background: radial-gradient(circle at 50% 0%, #3558E0 0%, transparent 55%), linear-gradient(160deg, #2747C9 0%, #0F1E4A 100%); }
-  .final img.logo { width: 96px; height: 96px; border-radius: 24px; margin: 0 auto 20px; box-shadow: 0 14px 40px rgba(0, 0, 0, .35); }
-  .final .lead { color: #C7D2FE; margin: 14px auto 28px; max-width: 46ch; }
+  .final { text-align: center; color: #fff; background: radial-gradient(circle at 50% 0%, rgba(255,191,41,.14) 0%, transparent 50%), linear-gradient(160deg, #1D5A86 0%, #0D2E5B 50%, #081E3D 100%); }
+  .final img.logo { width: 112px; height: 112px; border-radius: 28px; margin: 0 auto 20px; box-shadow: 0 14px 40px rgba(0, 0, 0, .35); }
+  .final .lead { color: #CFE0EE; margin: 14px auto 28px; max-width: 46ch; }
   .final .cta { justify-content: center; }
   .final a { color: var(--gold); }
 
+  .new-badge { display: inline-block; background: var(--gold); color: #2B1E00; font-size: 13px; font-weight: 800; letter-spacing: .06em; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .whatsnew .card { position: relative; } .whatsnew .card h3 { font-size: 19px; }
+  .whatsnew .card::after { content: "NEW"; position: absolute; top: 16px; right: 16px; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--link); }
+  header.top::after, .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, var(--green), var(--green-2) 60%, var(--gold)); }
+  .hero { position: relative; }
   footer { padding-block: 26px; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; gap: 18px; flex-wrap: wrap; }
 </style>
@@ -159,8 +164,8 @@
         <h1 id="hero-title">All your money.<br><span>One app.</span></h1>
         <p class="lead">Budget Master is the budgeting app made for Sri Lanka 🇱🇰. Snap a bill, let bank SMS add themselves, and see where every rupee goes.</p>
         <div class="cta">
-          <a class="btn gold" href="#get">🚀 Coming soon on Google Play</a>
-          <a class="btn ghost" href="#features">See what it does</a>
+          <a class="btn gold" href="https://play.google.com/store/apps/details?id=com.kavinduc.budgetmaster">▶ Get it on Google Play</a>
+          <a class="btn ghost" href="#new">What's new in 1.2</a>
         </div>
         <div class="langs" aria-label="Languages"><span>English</span><span lang="si">සිංහල</span><span lang="ta">தமிழ்</span></div>
       </div>
@@ -179,7 +184,31 @@
     <div><b>🚫 No ads</b><span>We never sell your data</span></div>
   </div></div>
 
-  <section id="features" aria-labelledby="features-title">
+  <section id="new" class="whatsnew" aria-labelledby="new-title">
+    <div class="wrap">
+      <div class="center">
+        <span class="new-badge">VERSION 1.2</span>
+        <h2 id="new-title">A new look, and a lot more.</h2>
+        <p class="lead">A fresh logo and colours, plus the features you asked for.</p>
+      </div>
+      <div class="grid three">
+        <div class="card"><div class="ic">📥</div><h3>Switch from any app</h3><p>Import your history from another money app or a spreadsheet: Excel, CSV, JSON or text. Check it before it is saved.</p></div>
+        <div class="card"><div class="ic">📅</div><h3>Reports for any dates</h3><p>Day, week, month, year or your own range, with charts in the app and PDF or Excel to share.</p></div>
+        <div class="card"><div class="ic">💳</div><h3>Credit card statements</h3><p>Statement and due dates, what you owe, and 0% installment plans billed for you each month.</p></div>
+        <div class="card"><div class="ic">✈️</div><h3>Split groups</h3><p>Trips and shared homes: who owes whom, settle up and full history. Equal, %, shares or exact amounts.</p></div>
+        <div class="card"><div class="ic">☁️</div><h3>Backups as files</h3><p>Save a locked backup to Files, iCloud Drive or Google Drive, and export to Excel, CSV or JSON.</p></div>
+        <div class="card"><div class="ic">💬</div><h3>Smarter bank SMS</h3><p>Swipe to delete, filter by day, and see every detail of a message, including the date in the SMS.</p></div>
+      </div>
+      <div class="gallery">
+        <figure><div class="phone"><img src="img/card.jpg" alt="Credit card page with statements and an installment plan" loading="lazy"></div><figcaption>Credit cards</figcaption></figure>
+        <figure><div class="phone"><img src="img/group.jpg" alt="Split group with balances between friends" loading="lazy"></div><figcaption>Split groups</figcaption></figure>
+        <figure><div class="phone"><img src="img/backup.jpg" alt="Restore page with backup and import options" loading="lazy"></div><figcaption>Import &amp; backup</figcaption></figure>
+        <figure><div class="phone"><img src="img/profile.jpg" alt="Profile page with the Premium member card" loading="lazy"></div><figcaption>Premium look</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="soft-band" aria-labelledby="features-title">
     <div class="wrap">
       <div class="center" style="margin-bottom:64px">
         <div class="eyebrow">Features</div>
@@ -204,7 +233,7 @@
           <p class="lead">On Android, turn it on once and your bank's SMS alerts are added as expenses or income as they arrive.</p>
           <ul><li>BOC, Sampath, Commercial, HNB, People's and more</li><li>Card payments, transfers and ATM withdrawals</li><li>Other messages are ignored and never saved</li></ul>
         </div>
-        <div class="shot"><div class="phone"><img src="img/sms.jpg" alt="History screen with an expense added from a bank SMS" loading="lazy"></div></div>
+        <div class="shot"><div class="phone"><img src="img/history.jpg" alt="History screen with expenses added from bank SMS" loading="lazy"></div></div>
       </div>
 
       <div class="row">
@@ -220,9 +249,9 @@
       <div class="row flip">
         <div class="text">
           <div class="emoji">📈</div>
-          <h3>Reports in plain words</h3>
-          <p class="lead">See where your money went this month, how it compares with last month, and what stands out.</p>
-          <ul><li>Charts by category</li><li>Simple insights like "You kept 34% of your income"</li><li>PDF and Excel reports you can email</li></ul>
+          <h3>Reports for any dates</h3>
+          <p class="lead">Pick a day, week, month, year or any range and see where your money went, with plain-word insights.</p>
+          <ul><li>Charts by category, place, weekday and tag</li><li>Simple insights like "You kept 34% of your income"</li><li>PDF, Excel and text reports you can email</li></ul>
         </div>
         <div class="shot"><div class="phone"><img src="img/report.jpg" alt="Monthly report screen" loading="lazy"></div></div>
       </div>
@@ -247,22 +276,21 @@
       </div>
       <div class="grid three">
         <div class="card"><div class="ic">🧾</div><h3>Bills &amp; subscriptions</h3><p>Electricity, water, Netflix, rent. Added on the day, with a reminder before.</p></div>
-        <div class="card"><div class="ic">👥</div><h3>Split bills</h3><p>Share dinners and trips with friends and see who owes whom.</p></div>
+        <div class="card"><div class="ic">👥</div><h3>Split bills &amp; groups</h3><p>Groups for trips and homes, who owes whom, settle up, and a built-in calculator.</p></div>
         <div class="card"><div class="ic">🏦</div><h3>Loans &amp; EMIs</h3><p>Track leases and loans, see what's left and how much an extra payment saves.</p></div>
         <div class="card"><div class="ic">💰</div><h3>Fixed deposits</h3><p>Interest earned so far and the maturity date of every FD.</p></div>
         <div class="card"><div class="ic">📉</div><h3>Investments</h3><p>Shares, unit trusts, gold, T-bills and crypto, with live crypto prices.</p></div>
         <div class="card"><div class="ic">💎</div><h3>Net worth</h3><p>What you have minus what you owe, in one number.</p></div>
         <div class="card"><div class="ic">🧮</div><h3>Tax Centre</h3><p>Your yearly APIT picture, reminders and a tax pack PDF.</p></div>
         <div class="card"><div class="ic">💵</div><h3>Salary made simple</h3><p>Salary in any currency at the Sampath rate, EPF, tax and payslip scanning.</p></div>
-        <div class="card"><div class="ic">💳</div><h3>Accounts &amp; cards</h3><p>Cash, bank accounts, debit and credit cards, eZ Cash and more.</p></div>
+        <div class="card"><div class="ic">💳</div><h3>Accounts &amp; cards</h3><p>Cash, banks, debit and credit cards with statements and installment plans.</p></div>
       </div>
 
       <div class="gallery" aria-label="Languages and themes">
         <figure><div class="phone"><img src="img/h-si.jpg" alt="Home screen in Sinhala" loading="lazy"></div><figcaption lang="si">සිංහල</figcaption></figure>
         <figure><div class="phone"><img src="img/h-ta.jpg" alt="Home screen in Tamil" loading="lazy"></div><figcaption lang="ta">தமிழ்</figcaption></figure>
         <figure><div class="phone"><img src="img/h-dark.jpg" alt="Home screen in dark mode" loading="lazy"></div><figcaption>Dark mode</figcaption></figure>
-        <figure><div class="phone"><img src="img/h-green.jpg" alt="Home screen in a green theme" loading="lazy"></div><figcaption>Your colours</figcaption></figure>
-      </div>
+              </div>
     </div>
   </section>
 
@@ -276,7 +304,7 @@
       <div class="grid">
         <div class="card"><div class="ic">🔐</div><h3>Encrypted</h3><p>AES-256 encryption for everything you save.</p></div>
         <div class="card"><div class="ic">🔑</div><h3>Passcode &amp; Face ID</h3><p>Lock the app with a passcode, fingerprint or Face ID.</p></div>
-        <div class="card"><div class="ic">☁️</div><h3>Backups only you can open</h3><p>Password-protected backups, so a new phone is no problem.</p></div>
+        <div class="card"><div class="ic">☁️</div><h3>Backups only you can open</h3><p>Password-protected backup files for Files, iCloud or Google Drive. A new phone is no problem.</p></div>
         <div class="card"><div class="ic">🚫</div><h3>No ads, never sold</h3><p>We don't show ads and we don't sell data. Read the <a href="privacy.html">privacy policy</a>.</p></div>
       </div>
     </div>
@@ -292,16 +320,16 @@
       <div class="plans">
         <div class="plan">
           <h3>Basic</h3><div class="price">Free</div>
-          <ul><li>Unlimited transactions, accounts and budgets</li><li>20 receipt scans a month</li><li>100 automatic bank SMS a month</li><li>Loans, EMIs and fixed deposits</li><li>Budget warnings, reminders, CSV export</li><li>Passcode, Face ID and backups</li></ul>
+          <ul><li>Unlimited transactions, accounts and budgets</li><li>20 receipt scans a month</li><li>100 automatic bank SMS a month</li><li>Loans, EMIs and fixed deposits</li><li>Budget warnings, reminders, Excel, CSV &amp; JSON export</li><li>Import from other apps (last 3 months)</li><li>Passcode, Face ID and backups</li></ul>
         </div>
         <div class="plan pop">
           <span class="badge">MOST POPULAR</span>
           <h3>Standard</h3><div class="price">Everything in Basic, without limits</div>
-          <ul><li>Unlimited automatic bank SMS</li><li>100 receipt scans a month</li><li>Payslip scanning</li><li>Salary in other currencies</li><li>Unlimited goals, bills and split bills</li><li>PDF reports for any month</li></ul>
+          <ul><li>Unlimited automatic bank SMS</li><li>100 receipt scans a month</li><li>Payslip scanning</li><li>Salary in other currencies</li><li>Unlimited goals, bills and split bills</li><li>PDF reports for any dates</li><li>Import your whole history</li></ul>
         </div>
         <div class="plan">
           <h3>Premium</h3><div class="price">Everything in Standard, plus</div>
-          <ul><li>300 receipt scans a month</li><li>Investments and crypto prices</li><li>Net worth</li><li>Password-protected PDFs</li><li>Any theme colour</li><li>7-day free trial</li></ul>
+          <ul><li>300 receipt scans a month</li><li>Investments and crypto prices</li><li>Net worth</li><li>Password-protected PDFs</li><li>Any theme colour</li></ul>
         </div>
       </div>
       <p style="text-align:center;margin-top:18px;color:var(--muted)">Prices are shown in the app and on Google Play.</p>
@@ -315,7 +343,8 @@
       <details><summary>Does my data leave my phone?</summary><p>Your transactions, budgets, salary and profile details are stored only on your phone, encrypted. The <a href="privacy.html">privacy policy</a> lists exactly what little leaves your phone and why.</p></details>
       <details><summary>Which banks work with bank SMS?</summary><p>Most Sri Lankan banks and wallets, including BOC, Sampath, Commercial Bank, HNB, People's Bank, NSB, NTB, Seylan, NDB, DFCC, eZ Cash and FriMi. Automatic SMS reading is on Android.</p></details>
       <details><summary>Can I use it in Sinhala or Tamil?</summary><p>Yes. Choose English, <span lang="si">සිංහල</span> or <span lang="ta">தமிழ்</span> any time in Profile → Customize app.</p></details>
-      <details><summary>What if I change phones?</summary><p>Make a password-protected backup in Profile, then restore it on your new phone.</p></details>
+      <details><summary>Can I move from another money app?</summary><p>Yes. Export from your old app as Excel, CSV or JSON, then in Budget Master go to Profile → Restore → Import transactions. You see a preview first, and duplicates are skipped. Basic imports the last 3 months; Standard and Premium import everything.</p></details>
+      <details><summary>What if I change phones?</summary><p>Profile → Back up saves a password-protected file to Files, iCloud Drive or Google Drive. On your new phone, Profile → Restore → Choose a backup file.</p></details>
       <details><summary>How do I delete my account?</summary><p>In the app, go to Profile → Delete account, or follow the steps on the <a href="delete-account.html">account deletion page</a>.</p></details>
     </div>
   </section>
@@ -324,9 +353,9 @@
     <div class="wrap">
       <img class="logo" src="icon.png" alt="">
       <h2 id="get-title">Start the new year on budget.</h2>
-      <p class="lead">Budget Master is coming soon on Google Play. Track every rupee, in your language, with your data safe on your phone.</p>
-      <div class="cta"><span class="btn gold">🚀 Coming soon on Google Play</span></div>
-      <p style="margin-top:28px;color:#C7D2FE">Questions or ideas? <a href="https://github.com/kgchinthana/budget-master-site/issues">Send us a message</a></p>
+      <p class="lead">Track every rupee, in your language, with your data safe on your phone. Free on Google Play.</p>
+      <div class="cta"><a class="btn gold" href="https://play.google.com/store/apps/details?id=com.kavinduc.budgetmaster">▶ Get it on Google Play</a></div>
+      <p style="margin-top:28px;color:#CFE0EE">Questions or ideas? <a href="https://github.com/kgchinthana/budget-master-site/issues">Send us a message</a></p>
     </div>
   </section>
 </main>
